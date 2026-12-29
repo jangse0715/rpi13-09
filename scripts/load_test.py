@@ -50,7 +50,7 @@ def read_env_key(name):
 def pick_image(path):
     if path:
         return Path(path)
-    found = sorted((ROOT / 'backend' / 'media').rglob('*.jp*g'), key=lambda p: p.stat().st_mtime)
+    found = sorted((ROOT / 'backend' / 'media').rglob('*.png'), key=lambda p: p.stat().st_mtime)
     if not found:
         sys.exit('사진이 없습니다. --image 경로를 지정하세요')
     return found[-1]                                    # 가장 최근에 검사한 사진
